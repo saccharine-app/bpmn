@@ -5,6 +5,7 @@ description: Complete breakdown of supported, visual-only, and planned BPMN 2.0 
 sectionTitle: Architecture & RFC
 order: 7
 package: bpmn
+updated: 2026-11-18
 ---
 
 # BPMN 2.0 Compatibility Matrix

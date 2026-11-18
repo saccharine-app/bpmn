@@ -5,6 +5,7 @@ description: Author BPMN 2.0 diagrams in the browser, manage draft and active ve
 sectionTitle: Building Workflows
 order: 4
 package: bpmn
+updated: 2026-11-18
 ---
 
 # Visual Modeler & Element Templates

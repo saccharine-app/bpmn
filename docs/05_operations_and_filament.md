@@ -5,6 +5,7 @@ description: Monitor live tokens in the Cockpit, control running instances via C
 sectionTitle: Operations & Filament
 order: 5
 package: bpmn
+updated: 2026-11-18
 ---
 
 # Operations, Telemetry & Filament Integration

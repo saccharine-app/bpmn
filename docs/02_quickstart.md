@@ -5,6 +5,7 @@ description: Get up and running with Saccharine BPMN in under five minutes.
 sectionTitle: Getting Started
 order: 2
 package: bpmn
+updated: 2026-11-18
 ---
 
 # Quickstart Guide

@@ -5,6 +5,7 @@ description: Saccharine BPMN turns standardized visual process diagrams into exe
 sectionTitle: Getting Started
 order: 1
 package: bpmn
+updated: 2026-11-18
 ---
 
 # Introduction: Native BPMN 2.0 for Laravel

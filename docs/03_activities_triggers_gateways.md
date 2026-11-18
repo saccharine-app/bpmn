@@ -5,6 +5,7 @@ description: Connect Laravel domain logic to BPMN diagrams using durable activit
 sectionTitle: Building Workflows
 order: 3
 package: bpmn
+updated: 2026-11-18
 ---
 
 # Developer Guide: Activities, Triggers & Gateways

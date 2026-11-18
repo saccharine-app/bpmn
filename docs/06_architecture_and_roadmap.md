@@ -5,6 +5,7 @@ description: Deep dive into XPath graph decomposition, PHP Fiber node handlers, 
 sectionTitle: Architecture & RFC
 order: 6
 package: bpmn
+updated: 2026-11-18
 ---
 
 # Architecture, Internals & Roadmap
