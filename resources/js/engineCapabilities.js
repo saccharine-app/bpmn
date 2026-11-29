@@ -47,7 +47,7 @@ export const ELEMENT_UI_MAPPING = {
     'bpmn:BoundaryEvent': {
         palette: ['create.intermediate-event'],
         contextPad: ['append.intermediate-event'],
-        replace: ['replace-with-error-boundary']
+        replace: ['replace-with-error-boundary', 'replace-with-timer-boundary']
     },
     'bpmn:IntermediateCatchEvent': {
         palette: ['create.intermediate-event'],
