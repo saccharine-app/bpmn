@@ -5,7 +5,7 @@
     "keywords": ["laravel", "bpmn", "workflow", "saccharine", "process", "orchestration"],
     "type": "library",
     "require": {
-        "php": "^8.3",
+        "php": "^8.5",
         "illuminate/support": "^13.0",
         "symfony/expression-language": "^8.1",
         "durable-workflow/workflow": "^2.0",
