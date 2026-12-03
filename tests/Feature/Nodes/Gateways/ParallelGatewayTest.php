@@ -107,13 +107,14 @@ it('executes multiple paths in parallel and merges the payload at the join', fun
         // Inspect recent workflow history events (which record Failure/Error events)
         $historyEvents = \Illuminate\Support\Facades\DB::table('workflow_history_events')
             ->orderByDesc('id')
-            ->limit(10)
+            ->limit(20)
             ->get(['event_type', 'payload']);
 
         
         dd([
             'last_run'         => $lastRun,
             'recent_events'    => $historyEvents,
+            'jobs' => \Illuminate\Support\Facades\DB::table('jobs')->get(),
         ]);
     }
     
