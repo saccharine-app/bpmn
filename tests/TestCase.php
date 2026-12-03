@@ -5,11 +5,13 @@ namespace Saccharine\Bpmn\Tests;
 use Orchestra\Testbench\TestCase as Orchestra;
 use Orchestra\Testbench\Concerns\WithWorkbench;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\DatabaseMigrations;
 
 class TestCase extends Orchestra
 {
     use WithWorkbench;
-    use RefreshDatabase;
+    // use RefreshDatabase;
+    use DatabaseMigrations;
 
     protected function setUp(): void
     {
