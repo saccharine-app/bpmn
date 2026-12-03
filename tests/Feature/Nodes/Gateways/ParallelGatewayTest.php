@@ -116,6 +116,9 @@ it('executes multiple paths in parallel and merges the payload at the join', fun
             'recent_events'    => $historyEvents,
             'jobs' => \Illuminate\Support\Facades\DB::table('jobs')->get(),
         ]);
+
+        dump(DB::table('jobs')->select('id', 'queue', 'attempts', 'reserved_at', 'available_at')->get()->toArray());
+
     }
     
     // expect($workflow->status())->toBe(\Workflow\States\WorkflowCompletedStatus::class);
