@@ -5,6 +5,9 @@ use Saccharine\Bpmn\Workflows\BpmnInterpreterWorkflow;
 use Workflow\V2\Activity;
 use Workflow\V2\WorkflowStub;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Queue\Events\JobFailed;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Queue;
 
 // Two dummy activities to run in parallel
 class ProcessPaymentActivity extends Activity
@@ -63,6 +66,14 @@ it('executes multiple paths in parallel and merges the payload at the join', fun
     $workflow = WorkflowStub::make(BpmnInterpreterWorkflow::class);
     $workflow->start($version->id, ['order_id' => 123]);
 
+    Queue::failing(function (JobFailed $event) {
+        Log::error('Queue job failed', [
+            'connection' => $event->connectionName,
+            'job' => $event->job->resolveName(),
+            'error' => $event->exception->getMessage(),
+        ]);
+    });
+
     Artisan::call('queue:work', ['--stop-when-empty' => true]);
 
     // Assertions
@@ -101,8 +112,7 @@ it('executes multiple paths in parallel and merges the payload at the join', fun
     ) {
         // Get most recent workflow_run
         $lastRun = \Illuminate\Support\Facades\DB::table('workflow_runs')
-            ->orderByDesc('id')
-            ->first();
+            ->orderByDesc('id');
         
         // Inspect recent workflow history events (which record Failure/Error events)
         $historyEvents = \Illuminate\Support\Facades\DB::table('workflow_history_events')
