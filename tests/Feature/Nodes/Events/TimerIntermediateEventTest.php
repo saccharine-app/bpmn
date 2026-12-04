@@ -135,7 +135,7 @@ it('executes an end-to-end process path pausing through a timer catch event', fu
 
     // In a production delayed timer, queue:work would sleep or schedule a job.
     // With PT0S or upon queue advancement, the worker processes the resumed timer and followup task.
-    Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    $this->drainWorkflowQueue();
 
     $workflow = WorkflowStub::load($workflow->id());
 

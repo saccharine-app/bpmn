@@ -62,7 +62,7 @@ it('catches an exception using an error boundary event and routes to an alternat
     $workflow->start($version->id, ['initial' => 'data']);
 
     // Process the queue
-    Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    $this->drainWorkflowQueue();
 
     // Assertions
     $workflow = WorkflowStub::load($workflow->id());
@@ -96,7 +96,7 @@ it('fails the workflow entirely if an exception occurs and no boundary event is 
     $workflow = WorkflowStub::make(BpmnInterpreterWorkflow::class);
     $workflow->start($version->id, []);
 
-    Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    $this->drainWorkflowQueue();
 
     $workflow = WorkflowStub::load($workflow->id());
     

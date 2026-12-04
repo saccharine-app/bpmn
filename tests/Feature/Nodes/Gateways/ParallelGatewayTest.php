@@ -78,18 +78,13 @@ it('executes multiple paths in parallel and merges the payload at the join', fun
     $workflow = WorkflowStub::make(BpmnInterpreterWorkflow::class);
     $workflow->start($version->id, ['order_id' => 123]);
 
-    for ($i = 0; $i < 20; $i++) {
-        Artisan::call('queue:work', [
-            '--once' => true,
-            '--stop-when-empty' => true,
-        ]);
-    }
+    $this->drainWorkflowQueue();
 
     // Reload parent workflow
     $workflow = WorkflowStub::load($workflow->id());
 
     // Print diagnostics to stderr without aborting the test suite
-    $diagnostics = [
+    /* $diagnostics = [
         'env' => [
             'php' => PHP_VERSION,
             'laravel' => app()->version(),
@@ -132,7 +127,7 @@ it('executes multiple paths in parallel and merges the payload at the join', fun
             : 'table missing',
     ];
 
-    fwrite(STDERR, "\n=== PARALLEL GATEWAY DIAGNOSTICS ===\n" . json_encode($diagnostics, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n=== END DIAGNOSTICS ===\n");
+    fwrite(STDERR, "\n=== PARALLEL GATEWAY DIAGNOSTICS ===\n" . json_encode($diagnostics, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n=== END DIAGNOSTICS ===\n"); */
 
     // Assertions
     expect($workflow->status())->toBe(RunStatus::Completed->value);
