@@ -74,7 +74,13 @@ it('executes multiple paths in parallel and merges the payload at the join', fun
         ]);
     });
 
-    Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    // Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    for ($i = 0; $i < 20; $i++) {
+        Artisan::call('queue:work', [
+            '--once' => true,
+            '--stop-when-empty' => true
+        ]);
+    }
 
     // Assertions
     $workflow = WorkflowStub::load($workflow->id());
