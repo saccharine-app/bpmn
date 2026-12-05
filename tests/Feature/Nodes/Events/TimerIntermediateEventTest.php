@@ -131,7 +131,7 @@ it('executes an end-to-end process path pausing through a timer catch event', fu
     $workflow->start($version->id, ['user_id' => 42]);
 
     // Process initial step (Start -> Timer)
-    Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    // Artisan::call('queue:work', ['--stop-when-empty' => true]);
 
     // In a production delayed timer, queue:work would sleep or schedule a job.
     // With PT0S or upon queue advancement, the worker processes the resumed timer and followup task.

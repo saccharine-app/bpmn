@@ -24,7 +24,8 @@ it('can permanently halt a running process', function () {
     // Start Workflow
     $workflow = WorkflowStub::make(BpmnInterpreterWorkflow::class);
     $workflow->start($version->id, ['initial' => 'data']);
-    Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    // Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    $this->drainWorkflowQueue();
 
     // Verify it is running and waiting at the User Task
     $workflow = WorkflowStub::load($workflow->id());
@@ -38,7 +39,8 @@ it('can permanently halt a running process', function () {
     // Fire the Halt Signal
     // $result = $workflow->signal('haltProcess');
     $workflow->submitUpdate('haltProcess');
-    Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    // Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    $this->drainWorkflowQueue();
 
     // Assertions
     $workflow = WorkflowStub::load($workflow->id());
@@ -66,7 +68,8 @@ it('can suspend a process and safely resume it later', function () {
 
     $workflow = WorkflowStub::make(BpmnInterpreterWorkflow::class);
     $workflow->start($version->id, ['status' => 'fresh']);
-    Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    // Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    $this->drainWorkflowQueue();
 
     $workflow = WorkflowStub::load($workflow->id());
     expect($workflow->running())->toBeTrue();
@@ -74,7 +77,8 @@ it('can suspend a process and safely resume it later', function () {
     // Fire the Suspend Signal
     // $workflow->suspendWorkflow();
     $workflow->submitUpdate('suspendProcess');
-    Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    // Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    $this->drainWorkflowQueue();
 
     // Try to complete the user task while suspended
     // $workflow->submitUserTask(['action' => 'approved']);
@@ -82,7 +86,8 @@ it('can suspend a process and safely resume it later', function () {
     // $workflow->attemptSignalWithArguments('user-task-submitted', ['action' => 'approved']);
     // $workflow->attemptSignalWithArguments('submitUserTask', ['action' => 'approved']);
     $workflow->submitUpdate('submitUserTask', ['action' => 'approved']);
-    Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    // Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    $this->drainWorkflowQueue();
 
     // Verify it is STILL running and hasn't advanced to the end!
     $workflow = WorkflowStub::load($workflow->id());
@@ -92,7 +97,8 @@ it('can suspend a process and safely resume it later', function () {
     // Resume the Workflow
     // $workflow->resumeWorkflow();
     $workflow->submitUpdate('resumeProcess');
-    Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    // Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    $this->drainWorkflowQueue();
 
     // Verify it woke up, grabbed the task data, and finished
     $workflow = WorkflowStub::load($workflow->id());
