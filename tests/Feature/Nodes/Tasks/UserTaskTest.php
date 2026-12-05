@@ -29,7 +29,8 @@ it('pauses execution at a userTask and resumes when a signal is received', funct
     $workflow->start($version->id, ['submitted_by' => 'John Doe']);
 
     // Run the worker to process the Start Event up to the userTask
-    Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    // Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    $this->drainWorkflowQueue();
 
     // ASSERTION: The workflow MUST still be running (paused, hibernating)
     $workflow = WorkflowStub::load($workflow->id());
@@ -47,7 +48,8 @@ it('pauses execution at a userTask and resumes when a signal is received', funct
     $workflow->submitUpdate('submitUserTask', $formResponsePayload);
 
     // Run the worker again to pick up the signal and finish the loop
-    Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    // Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    $this->drainWorkflowQueue();
 
     // FINAL ASSERTIONS
     $workflow = WorkflowStub::load($workflow->id());

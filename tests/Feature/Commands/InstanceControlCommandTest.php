@@ -35,6 +35,11 @@ beforeEach(function () {
 
     // Let the worker step to the User Task where it pauses
     // \Illuminate\Support\Facades\Artisan::call('queue:work', ['--stop-when-empty' => true]);
+    $this->drainWorkflowQueue();
+});
+
+afterEach(function () {
+    $this->drainWorkflowQueue();
 });
 
 it('suspends a running instance via CLI', function () {

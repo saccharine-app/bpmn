@@ -45,9 +45,10 @@ it('executes a process path and updates the user data payload', function () {
     // Process the queue deterministically!
     // This fires up a local worker, processes the workflow, processes the activity, 
     // wakes the workflow back up, finishes the execution, and then stops cleanly.
-    \Illuminate\Support\Facades\Artisan::call('queue:work', [
+    /* \Illuminate\Support\Facades\Artisan::call('queue:work', [
         '--stop-when-empty' => true,
-    ]);
+    ]); */
+    $this->drainWorkflowQueue();
 
     // CRITICAL: Reload the workflow object from the database to get the fresh state
     $workflow = WorkflowStub::load($workflow->id());
